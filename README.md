@@ -31,7 +31,8 @@ flowchart LR
 
 - **Live GFM preview** — headings, tables, task lists, autolinks, strikethrough (`marked` + DOMPurify).
 - **Syntax highlighting** — highlight.js, lazy-loaded only when your document has code.
-- **Table of contents** — auto-generated from your headings, with anchor links.
+- **Table of contents** — auto-generated from parsed headings, including linked and formatted headings, with matching preview anchors.
+- **Keyboard navigation** — Tab and Shift+Tab move focus out of the editor without changing the document.
 - **Export** — download standalone `.html` or `.md`, or **print → PDF**.
 - **Focus mode** — dims everything but where you're writing.
 - **AI assist (optional)** — expand an outline, summarize, fix markdown, or generate a TOC via free g4f providers with failover; if AI is down, the editor is untouched.
@@ -96,4 +97,4 @@ Stable and live at https://md.oriz.in.
 
 ## License
 
-AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
+MIT © Chirag Singhal — chirag@oriz.in

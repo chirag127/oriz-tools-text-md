@@ -5,7 +5,7 @@
  */
 import DOMPurify from 'dompurify'
 import { Marked } from 'marked'
-import { slugify } from './markdown'
+import { headingRenderer } from './markdown'
 
 type Hljs = typeof import('highlight.js').default
 let hljsPromise: Promise<Hljs> | null = null
@@ -19,16 +19,10 @@ export function loadHighlighter(): Promise<Hljs> {
 }
 
 function buildMarked(hljs: Hljs | null): Marked {
-  const seen = new Map<string, number>()
   const marked = new Marked({ gfm: true, breaks: false })
   marked.use({
     renderer: {
-      heading({ tokens, depth }) {
-        const text = this.parser.parseInline(tokens)
-        const plain = text.replace(/<[^>]+>/g, '')
-        const slug = slugify(plain, seen)
-        return `<h${depth} id="${slug}"><a class="md-anchor" href="#${slug}" aria-label="Link to ${plain}">#</a>${text}</h${depth}>\n`
-      },
+      ...headingRenderer(),
       code({ text, lang }) {
         if (hljs) {
           const language = lang && hljs.getLanguage(lang) ? lang : ''

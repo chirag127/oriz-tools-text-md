@@ -47,6 +47,16 @@ describe('extractToc', () => {
   it('returns empty for headingless doc', () => {
     expect(extractToc('just text\nmore text')).toEqual([])
   })
+  it('uses parsed visible heading labels for links, inline HTML and duplicates', () => {
+    const md = '# [Guide](https://example.invalid)\n\n## <em>Guide</em>\n\n# Guide\n\nSetext\n======\n\n> ## Nested'
+    expect(extractToc(md)).toEqual([
+      { level: 1, text: 'Guide', slug: 'guide' },
+      { level: 2, text: 'Guide', slug: 'guide-1' },
+      { level: 1, text: 'Guide', slug: 'guide-2' },
+      { level: 1, text: 'Setext', slug: 'setext' },
+      { level: 2, text: 'Nested', slug: 'nested' },
+    ])
+  })
 })
 
 describe('docStats', () => {

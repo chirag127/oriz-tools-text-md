@@ -1,4 +1,5 @@
 /** Pure markdown helpers — no DOM, unit-testable. */
+import { Marked, type RendererObject } from 'marked'
 
 /** GitHub-style slug: lowercase, strip punctuation, spaces→hyphens, dedupe. */
 export function slugify(text: string, seen: Map<string, number> = new Map()): string {
@@ -21,38 +22,27 @@ export interface TocItem {
   slug: string
 }
 
-/**
- * Extract a TOC from markdown source (ATX `#` headings only).
- * Skips headings inside fenced code blocks. Slugs match slugify() dedupe order.
- */
-export function extractToc(md: string): TocItem[] {
-  const lines = md.split(/\r?\n/)
+/** One parsed heading/slug pass shared by preview, export and TOC. */
+export function headingRenderer(onHeading?: (item: TocItem) => void): RendererObject {
   const seen = new Map<string, number>()
-  const out: TocItem[] = []
-  let inFence = false
-  let fence = ''
-  for (const raw of lines) {
-    const line = raw.replace(/\t/g, '    ')
-    const fenceMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/)
-    if (fenceMatch) {
-      const marker = fenceMatch[1][0]
-      if (!inFence) {
-        inFence = true
-        fence = marker
-      } else if (marker === fence) {
-        inFence = false
-        fence = ''
-      }
-      continue
-    }
-    if (inFence) continue
-    const h = line.match(/^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/)
-    if (!h) continue
-    const level = h[1].length
-    const text = h[2].trim()
-    if (!text) continue
-    out.push({ level, text, slug: slugify(text, seen) })
+  return {
+    heading({ tokens, depth }) {
+      const text = this.parser.parseInline(tokens)
+      const plain = text.replace(/<[^>]+>/g, '')
+      const slug = slugify(plain, seen)
+      onHeading?.({ level: depth, text: plain, slug })
+      const label = plain.replace(/"/g, '&quot;')
+      return `<h${depth} id="${slug}"><a class="md-anchor" href="#${slug}" aria-label="Link to ${label}">#</a>${text}</h${depth}>\n`
+    },
   }
+}
+
+/** Extract headings using the same GFM parser and renderer as the preview. */
+export function extractToc(md: string): TocItem[] {
+  const out: TocItem[] = []
+  const marked = new Marked({ gfm: true, breaks: false })
+  marked.use({ renderer: headingRenderer((item) => out.push(item)) })
+  marked.parse(md, { async: false })
   return out
 }
 

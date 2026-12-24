@@ -123,18 +123,6 @@ export default function Studio() {
   const stats = useMemo(() => docStats(doc), [doc])
   const toc = useMemo(() => extractToc(doc), [doc])
 
-  const insertTab = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key !== 'Tab') return
-    e.preventDefault()
-    const ta = e.currentTarget
-    const { selectionStart: s, selectionEnd: en } = ta
-    const next = `${doc.slice(0, s)}  ${doc.slice(en)}`
-    setDoc(next)
-    requestAnimationFrame(() => {
-      ta.selectionStart = ta.selectionEnd = s + 2
-    })
-  }
-
   const exportHtml = () => {
     const title = doc.match(/^#\s+(.+)$/m)?.[1]?.trim() || 'document'
     const out = exportHtmlDocument(title, renderMarkdown(doc, hljsRef.current))
@@ -269,7 +257,6 @@ export default function Studio() {
             value={doc}
             spellCheck
             onChange={(e) => setDoc(e.target.value)}
-            onKeyDown={insertTab}
             placeholder="# Start writing…&#10;&#10;Drop a .md file here, or just type. GitHub-Flavored Markdown supported."
             aria-label="Markdown source"
           />
