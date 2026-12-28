@@ -63,8 +63,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--muted-foreground);
-  opacity: 0.6;
+  color: var(--foreground);
   pointer-events: none;
   z-index: 2;
 }
@@ -88,11 +87,7 @@
 .md-editor::placeholder { color: var(--muted-foreground); opacity: 0.7; }
 .md-editor:focus-visible { outline: 2px solid var(--ring); outline-offset: -3px; }
 
-/* focus mode: dim the editor chrome, soften preview */
-.md-studio[data-focus='true'] .md-toolbar { opacity: 0.35; transition: opacity 250ms ease-out; }
-.md-studio[data-focus='true'] .md-toolbar:is(:hover, :focus-within) { opacity: 1; }
-.md-studio[data-focus='true'] .md-pane--preview { opacity: 0.45; transition: opacity 250ms ease-out; }
-.md-studio[data-focus='true'] .md-pane--preview:is(:hover, :focus-within) { opacity: 1; }
+/* Focus mode enlarges writing without reducing chrome or preview contrast. */
 .md-studio[data-focus='true'] .md-editor { font-size: 1.02rem; }
 
 /* ---------- Preview scroller + prose ---------- */

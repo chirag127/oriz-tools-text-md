@@ -26,5 +26,9 @@ async (page) => {
     const value = await editor.inputValue();
     if (focused || value !== doc) throw new Error(`${key} trapped focus or changed document: focused=${focused}, unchanged=${value === doc}`);
   }
-  return { toc: links, tabNavigation: 'pass', textPreserved: true };
+  await editor.fill('# Tasks\n\n- [x] Write accessible text\n- [ ] Review preview');
+  await page.getByRole('checkbox', { name: 'Write accessible text', exact: true }).waitFor();
+  await page.getByRole('checkbox', { name: 'Review preview', exact: true }).waitFor();
+  if (await page.locator('.md-prose h1').textContent() !== '#Tasks') throw new Error('Document heading semantics changed');
+  return { toc: links, tabNavigation: 'pass', textPreserved: true, taskNames: 'pass' };
 }

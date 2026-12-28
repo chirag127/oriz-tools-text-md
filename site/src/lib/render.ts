@@ -52,6 +52,11 @@ function hookPurify(): void {
   purifyHooked = true
   // external links open safely
   DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+    if (node.tagName === 'INPUT' && node.getAttribute('type') === 'checkbox') {
+      const item = node.closest('li')
+      const label = item?.textContent?.trim()
+      if (label) node.setAttribute('aria-label', label)
+    }
     if (node.tagName === 'A' && node.getAttribute('href')?.startsWith('http')) {
       node.setAttribute('target', '_blank')
       node.setAttribute('rel', 'noopener noreferrer')

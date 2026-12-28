@@ -271,6 +271,7 @@ export default function Studio() {
             {html ? (
               <article
                 className="md-prose"
+                aria-label="Markdown document preview"
                 // sanitized by DOMPurify in renderMarkdown
                 dangerouslySetInnerHTML={{ __html: html }}
               />
