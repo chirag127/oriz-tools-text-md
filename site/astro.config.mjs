@@ -49,13 +49,13 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         navigateFallback: '/apps/markdown/',
         navigateFallbackAllowlist: [/^\/apps\/markdown\//],
-        navigateFallbackDenylist: [/^\/apps\/markdown\/\.well-known\//],
+        navigateFallbackDenylist: [/^\/apps\/markdown\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/[^/]*(?:g4f|pollinations|deepinfra|puter)[^/]*\//i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'oz-ai-calls',
+              cacheName: 'oriz-app-markdown-ai-calls',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
