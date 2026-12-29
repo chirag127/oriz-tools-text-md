@@ -8,9 +8,6 @@ const server = await createServer({
   root, configFile: false,
   esbuild: { jsx: 'automatic' },
   server: { host: '127.0.0.1', port: 4517, strictPort: true },
-  resolve: { alias: {
-    '@chirag127/oriz-shell/ui': fileURLToPath(new URL('../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell/dist/ui', import.meta.url)),
-  } },
 });
 await server.listen();
 server.printUrls();

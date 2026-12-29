@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css'
 import '../styles/app.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 
 interface Props {
   title?: string
@@ -42,7 +42,7 @@ const nav = [
     <link rel="apple-touch-icon" href={`${B}icons/icon-192.png`} />
     <script is:inline src={`${B}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz Markdown" homeHref={B} badge="MD" section="Markdown" nav={nav} />
+  <Header slot="header" name="Oriz Markdown" homeHref={B} nav={nav} />
   <slot />
-  <Footer slot="footer" name="Oriz Markdown" blurb="A free split-screen Markdown editor. Everything runs in your browser." sectionTitle="Markdown" links={nav} credit="100% client-side." />
+  <Footer slot="footer" name="Oriz Markdown" blurb="A free split-screen Markdown editor. Everything runs in your browser." sectionTitle="Markdown" links={nav} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="100% client-side." />
 </Base>
