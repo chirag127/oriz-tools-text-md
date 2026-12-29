@@ -9,9 +9,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -45,9 +54,9 @@
     </p>
 
     <div class="cta-row">
-      <a class="btn btn--primary" href="https://md.oriz.in">Open the live app →</a>
+      <a class="btn btn--primary" href="https://oriz.in/apps/markdown/">Open the live app →</a>
       <a class="btn" href="https://github.com/chirag127/oriz-md">Source on GitHub</a>
-      <a class="btn" href="https://md.oriz.in/llms.txt">llms.txt</a>
+      <a class="btn" href="https://oriz.in/apps/markdown/llms.txt">llms.txt</a>
     </div>
 
     <section>
@@ -79,7 +88,7 @@
       <p class="tech">
         Client-only <code>Astro</code> static site with a <code>React 19</code> island ·
         <code>Tailwind v4</code> · <code>marked</code> + <code>DOMPurify</code> + <code>highlight.js</code> ·
-        g4f AI via <code>@chirag127/oz-ai</code> (keyless, multi-provider) ·
+        g4f AI via <code>@chirag127/oriz-ai</code> (keyless, multi-provider) ·
         PWA-installable · 100% in-browser — no upload, no signup.
       </p>
     </section>
@@ -94,9 +103,9 @@
 
     <footer>
       <div class="links">
-        <a href="https://md.oriz.in">Live app: md.oriz.in</a>
+        <a href="https://oriz.in/apps/markdown/">Live app: oriz.in/apps/markdown/</a>
         <a href="https://github.com/chirag127/oriz-md">GitHub: chirag127/oriz-md</a>
-        <a href="https://md.oriz.in/llms.txt">llms.txt</a>
+        <a href="https://oriz.in/apps/markdown/llms.txt">llms.txt</a>
       </div>
       <p>MIT © 2026 Chirag Singhal</p>
     </footer>

@@ -143,7 +143,7 @@ export default function Studio() {
     setAiOut('')
     setAiStatus('thinking…')
     try {
-      const { createAiClient } = await import('@chirag127/oz-ai')
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       const input = doc.trim() || SAMPLE_DOC
       const text = await createAiClient().chat({
         messages: [

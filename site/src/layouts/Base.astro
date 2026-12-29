@@ -13,7 +13,9 @@ const {
   title = 'Markdown Editor: live GFM preview, free, no signup',
   description = 'Free online Markdown editor with live GitHub-Flavored preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. 100% in your browser, no upload, no signup.',
 } = Astro.props
-const ogImage = new URL('/screenshots/desktop.png', Astro.site).href
+const B = import.meta.env.BASE_URL
+const SITE = new URL(B, Astro.site).href
+const ogImage = new URL('screenshots/desktop.png', SITE).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -21,26 +23,26 @@ const jsonLd = [
     name: 'Oriz Markdown Studio',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
-    url: 'https://md.oriz.in',
+    url: SITE,
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
 ]
 const nav = [
-  { label: 'Studio', href: '/' },
+  { label: 'Studio', href: B },
   { label: 'Source', href: 'https://github.com/chirag127/oriz-md' },
 ]
 ---
-<Base title={`${title} · md.oriz.in`} description={description} siteName="Oriz Markdown" siteUrl="https://md.oriz.in" jsonLd={jsonLd} isAppPage>
+<Base title={title} description={description} siteName="Oriz Markdown" siteUrl={SITE} jsonLd={jsonLd} isAppPage>
   <Fragment slot="head">
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <script is:inline src="/registerSW.js"></script>
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${B}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${B}icons/icon-192.png`} />
+    <script is:inline src={`${B}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz Markdown" homeHref="/" badge="MD" section="Markdown" nav={nav} />
+  <Header slot="header" name="Oriz Markdown" homeHref={B} badge="MD" section="Markdown" nav={nav} />
   <slot />
   <Footer slot="footer" name="Oriz Markdown" blurb="A free split-screen Markdown editor. Everything runs in your browser." sectionTitle="Markdown" links={nav} credit="100% client-side." />
 </Base>

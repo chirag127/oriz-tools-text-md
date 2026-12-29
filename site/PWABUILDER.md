@@ -1,6 +1,6 @@
 # PWABuilder packaging — oriz Markdown
 
-**Live URL:** https://md.oriz.in
+**Live URL:** https://oriz.in/apps/markdown/
 
 ## Android
 - **Package id:** `in.oriz.md`
@@ -8,7 +8,7 @@
 - Digital Asset Links served at `/.well-known/assetlinks.json` (verifies the TWA).
 
 ## Steps
-1. Open https://www.pwabuilder.com and enter `https://md.oriz.in`.
+1. Open https://www.pwabuilder.com and enter `https://oriz.in/apps/markdown/`.
 2. **Package For Stores → Android** — use the **existing signing key** above, package id `in.oriz.md`.
 3. **Windows** — package as-is (MSIX).
 4. **iOS** — package as-is.

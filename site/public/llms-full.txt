@@ -1,6 +1,6 @@
 # oriz-md — Markdown Studio
 
-**Live app:** https://md.oriz.in
+**Live app:** https://oriz.in/apps/markdown/
 **About / info:** https://chirag127.github.io/oriz-md/
 **Source:** https://github.com/chirag127/oriz-md
 **License:** MIT
@@ -76,10 +76,10 @@ Drop a `.md` file onto the editor pane to load its contents. A "drop .md to open
 - **Framework:** Astro (static output) with a single React 19 island (`Studio`) for the interactive editor.
 - **Styling:** Tailwind v4, with a bespoke calm/light theme unique to this site.
 - **Markdown:** `marked` for parsing, `DOMPurify` for sanitization, `highlight.js` for code highlighting.
-- **Shared packages:** `@chirag127/oz-ai` (keyless g4f AI client with provider failover), `@chirag127/oz-file` (download, drop-zone, read-as-text, print-to-PDF helpers), `@chirag127/oz-tokens-base` (design tokens), `@chirag127/oz-chrome` (shared chrome). These provide mechanism only — the visual identity is site-specific.
+- **Shared packages:** `@chirag127/oriz-ai` (keyless g4f AI client with provider failover), `@chirag127/oz-file` (download, drop-zone, read-as-text, print-to-PDF helpers), `@chirag127/oz-tokens-base` (design tokens), `@chirag127/oz-chrome` (shared chrome). These provide mechanism only — the visual identity is site-specific.
 - **PWA:** `@vite-pwa/astro` — installable, offline-capable after first load.
 - **Fonts:** Newsreader (variable) for reading, JetBrains Mono (variable) for the editor.
-- **Hosting:** Cloudflare Pages at https://md.oriz.in. A separate GitHub Pages info page lives at https://chirag127.github.io/oriz-md/.
+- **Hosting:** Cloudflare Pages at https://oriz.in/apps/markdown/. A separate GitHub Pages info page lives at https://chirag127.github.io/oriz-md/.
 
 ---
 

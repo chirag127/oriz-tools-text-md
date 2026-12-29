@@ -4,27 +4,26 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import { AstroPWAIntegration as VitePWA } from '@vite-pwa/astro'
 import tailwindcss from '@tailwindcss/vite'
-import { fileURLToPath } from 'node:url'
-
-// oz-ai ships no prebuilt dist in the kit checkout, so resolve it from source.
-const ozAiSrc = fileURLToPath(new URL('../../../../oriz-misc/subs/oriz-kit/packages/oz-ai/src/index.ts', import.meta.url))
 
 export default defineConfig({
-  site: 'https://md.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/markdown/',
   output: 'static',
   integrations: [
     react(),
     sitemap(),
     VitePWA({
+      base: '/apps/markdown/',
+      scope: '/apps/markdown/',
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'robots.txt', 'icons/icon-192.png', 'icons/icon-256.png', 'icons/icon-384.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon.svg', 'icons/maskable.svg'],
       manifest: {
         name: 'Oriz Markdown',
         short_name: 'Markdown',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/markdown/',
+        start_url: '/apps/markdown/',
+        scope: '/apps/markdown/',
         display: 'standalone',
         orientation: 'any',
         background_color: '#ffffff',
@@ -34,21 +33,23 @@ export default defineConfig({
         lang: 'en',
         dir: 'ltr',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         screenshots: [
-          { src: '/screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Markdown studio on desktop' },
-          { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Markdown studio on mobile' },
+          { src: 'screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Markdown studio on desktop' },
+          { src: 'screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Markdown studio on mobile' },
         ],
       },
-      generateSW: {
+      workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/markdown/',
+        navigateFallbackAllowlist: [/^\/apps\/markdown\//],
+        navigateFallbackDenylist: [/^\/apps\/markdown\/\.well-known\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/[^/]*(?:g4f|pollinations|deepinfra|puter)[^/]*\//i,
@@ -67,6 +68,5 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-    resolve: { alias: { '@chirag127/oz-ai': ozAiSrc } },
   },
 })
