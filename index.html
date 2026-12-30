@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>oriz-md — About</title>
+  <meta name="description" content="About oriz-md: local Markdown preview and export, with optional AI that sends text to providers." />
+  <link rel="canonical" href="https://chirag127.github.io/oriz-md/" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1" class="oriz-page oriz-reading">
+    <p class="badge">About this project</p>
+    <h1>oriz-md <span>— Markdown Studio</span></h1>
+    <p class="lede">
+      A free local editor for GitHub-Flavored Markdown: live editor + preview,
+      GFM, export to HTML/PDF. This is the project info page — the live tool is a separate app.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://oriz.in/apps/markdown/">Open the live app →</a>
+      <a class="btn" href="https://github.com/chirag127/oriz-md">Source on GitHub</a>
+      <a class="btn" href="https://oriz.in/apps/markdown/llms.txt">llms.txt</a>
+    </div>
+
+    <section>
+      <h2>What it is</h2>
+      <p class="tech">
+        oriz-md is a split-screen Markdown studio. Write GFM on the left, read the rendered
+        preview on the right — in real time, entirely in your browser. Export a standalone
+        <code>.html</code> or <code>.md</code> file, or print to PDF.
+      </p>
+    </section>
+
+    <section>
+      <h2>Key features</h2>
+      <ul class="feat">
+        <li><b>Live GFM preview</b> — headings, tables, task lists, autolinks, strikethrough.</li>
+        <li><b>Syntax highlighting</b> — highlight.js, lazy-loaded only when code appears.</li>
+        <li><b>Auto table of contents</b> — built from your headings, with anchor links.</li>
+        <li><b>Export</b> — download <code>.html</code> / <code>.md</code>, or print → PDF.</li>
+        <li><b>Focus mode</b> — dims everything but where you're writing.</li>
+        <li><b>Optional AI assist</b> — expand, summarize, fix markdown, or generate a TOC.</li>
+        <li><b>Autosave</b> — persists to <code>localStorage</code> between sessions.</li>
+        <li><b>Drag &amp; drop</b> — drop a <code>.md</code> file to open it.</li>
+        <li><b>PWA</b> — installable, works offline after first load.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tech</h2>
+      <p class="tech">
+        Client-only <code>Astro</code> static site with a <code>React 19</code> island ·
+        <code>Tailwind v4</code> · <code>marked</code> + <code>DOMPurify</code> + <code>highlight.js</code> ·
+        g4f AI via <code>@chirag127/oriz-ai</code> (keyless, multi-provider) ·
+        PWA-installable · local editing; optional AI sends document text to providers.
+      </p>
+    </section>
+
+    <section>
+      <p class="note">
+        Editing and export run locally. Optional AI sends document text to eligible providers and
+        can fail over between them. The no-log floor excludes providers with unknown logging but
+        cannot verify their practices; avoid confidential or personal information. No account is required.
+      </p>
+    </section>
+
+    <footer>
+      <div class="links">
+        <a href="https://oriz.in/apps/markdown/">Live app: oriz.in/apps/markdown/</a>
+        <a href="https://github.com/chirag127/oriz-md">GitHub: chirag127/oriz-md</a>
+        <a href="https://oriz.in/apps/markdown/llms.txt">llms.txt</a>
+      </div>
+      <p>MIT © 2026 Chirag Singhal</p>
+    </footer>
+  </main>
+</body>
+</html>
