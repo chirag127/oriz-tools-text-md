@@ -1,0 +1,1 @@
+`serviceWorker`in navigator&&navigator.serviceWorker.register(`/apps/markdown/sw.js`,{scope:`/apps/markdown/`,type:`classic`,updateViaCache:`imports`});

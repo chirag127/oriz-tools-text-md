@@ -1,6 +1,6 @@
 # oriz-md — Markdown Studio
 
-> Free, 100% client-side split-screen editor for GitHub-Flavored Markdown. Live preview, syntax highlighting, auto table of contents, HTML/Markdown export, print-to-PDF, and optional AI assist. No upload, no signup, no tracking — everything runs in your browser. Live at https://oriz.in/apps/markdown/
+> Free Markdown editor with local preview and export. Optional AI sends document text to eligible providers, with failover; provider logging practices cannot be verified. Avoid confidential or personal information. Live at https://oriz.in/apps/markdown/
 
 ## Core
 
@@ -15,7 +15,7 @@
 - Auto table of contents: generated from headings with in-page anchor links.
 - Export: download a standalone `.html` or `.md` file, or print to PDF through the browser print dialog.
 - Focus mode: dims everything except the current writing area.
-- AI assist (optional): expand an outline, summarize, fix markdown, or generate a TOC — via free g4f providers with failover; if AI is down the document is untouched.
+- AI assist (optional): expand an outline, summarize, fix Markdown, or generate a TOC. Requests send document text to eligible providers and may fail over. The no-log floor excludes providers with unknown logging, but their practices cannot be verified. Avoid confidential or personal information.
 - Autosave: the document persists to `localStorage` between sessions.
 - Drag & drop: drop a `.md` file onto the editor to open it.
 - PWA: installable, works offline after first load.
@@ -25,4 +25,4 @@
 - Client-only Astro static site with a React 19 island for the editor.
 - Tailwind v4 styling; shared `@chirag127/oz-*` packages (oz-ai, oz-file, oz-tokens-base, oz-chrome) for mechanism.
 - AI via g4f (`@chirag127/oriz-ai`) — keyless, multi-provider, browser-side.
-- 100% in-browser: no server, no upload, no signup, no tracking.
+- Editing, preview and export run locally; optional AI sends document text to providers. No signup.

@@ -72,8 +72,10 @@ export function renderMarkdown(md: string, hljs: Hljs | null = null): string {
   hookPurify()
   const raw = buildMarked(hljs).parse(md, { async: false }) as string
   return DOMPurify.sanitize(raw, {
+    USE_PROFILES: { html: true },
     ADD_ATTR: ['target', 'rel', 'id', 'class', 'align'],
     ADD_TAGS: ['input'], // GFM task-list checkboxes
-    FORBID_ATTR: ['style', 'onerror', 'onload'],
+    FORBID_TAGS: ['img', 'picture', 'source', 'audio', 'video', 'track', 'iframe', 'object', 'embed', 'link', 'style', 'form'],
+    FORBID_ATTR: ['style', 'src', 'srcset', 'poster', 'background', 'action', 'formaction', 'ping', 'onerror', 'onload'],
   })
 }

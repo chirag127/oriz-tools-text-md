@@ -30,5 +30,23 @@ async (page) => {
   await page.getByRole('checkbox', { name: 'Write accessible text', exact: true }).waitFor();
   await page.getByRole('checkbox', { name: 'Review preview', exact: true }).waitFor();
   if (await page.locator('.md-prose h1').textContent() !== '#Tasks') throw new Error('Document heading semantics changed');
-  return { toc: links, tabNavigation: 'pass', textPreserved: true, taskNames: 'pass' };
+
+  const resourceRequests = [];
+  const onRequest = request => {
+    if (request.url().includes('resource-probe')) resourceRequests.push(request.url());
+  };
+  page.on('request', onRequest);
+  await editor.fill('# Resources\n\n![remote](https://example.invalid/resource-probe.png)\n\n![relative](/resource-probe.png)\n\n<img srcset="/resource-probe-srcset.png 1x" src="/resource-probe-img.png">\n\n<video poster="/resource-probe-poster.png"><source src="/resource-probe-video.mp4"></video>\n\n<svg><image href="/resource-probe-svg.png" /></svg>\n\n[deliberate link](https://example.invalid/read)');
+  await page.waitForFunction(() => document.querySelector('.md-prose a[href="https://example.invalid/read"]'));
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: '.html', exact: true }).click();
+  const download = await downloadPromise;
+  const exported = require('node:fs').readFileSync(await download.path(), 'utf8');
+  await page.setContent(exported, { waitUntil: 'load' });
+  const exportedLink = page.locator('a[href="https://example.invalid/read"]');
+  if (await exportedLink.count() !== 1) throw new Error('Export lost the deliberate link');
+  if (await page.locator('img, picture, source, video, audio, svg, iframe, object, embed, link').count()) throw new Error('Export retained an automatic resource element');
+  if (resourceRequests.length) throw new Error(`Preview or export requested document resources: ${resourceRequests.join(', ')}`);
+  page.off('request', onRequest);
+  return { toc: links, tabNavigation: 'pass', textPreserved: true, taskNames: 'pass', resourceIsolation: 'pass' };
 }

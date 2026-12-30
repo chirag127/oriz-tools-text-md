@@ -28,7 +28,7 @@ export default defineConfig({
         orientation: 'any',
         background_color: '#ffffff',
         theme_color: '#ffffff',
-        description: 'Split-screen zen Markdown studio: live GFM preview, syntax highlighting, auto TOC, HTML export and print-to-PDF. 100% in your browser.',
+        description: 'Markdown studio with local preview and export. Optional AI sends document text to eligible providers.',
         categories: ['productivity'],
         lang: 'en',
         dir: 'ltr',
@@ -46,22 +46,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}', 'THIRD-PARTY-NOTICES.txt'],
         navigateFallback: '/apps/markdown/',
         navigateFallbackAllowlist: [/^\/apps\/markdown\//],
-        navigateFallbackDenylist: [/^\/apps\/markdown\/(?:api|\.well-known)(?:[/?]|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/[^/]*(?:g4f|pollinations|deepinfra|puter)[^/]*\//i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-markdown-ai-calls',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
+        navigateFallbackDenylist: [/^\/apps\/markdown\/(?:api|\.well-known)(?:[/?]|$)/, /^\/apps\/markdown\/THIRD-PARTY-NOTICES\.txt(?:\?|$)/],
       },
       devOptions: { enabled: false },
     }),

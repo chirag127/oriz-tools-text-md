@@ -11,7 +11,7 @@ interface Props {
 }
 const {
   title = 'Markdown Editor: live GFM preview, free, no signup',
-  description = 'Free online Markdown editor with live GitHub-Flavored preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. 100% in your browser, no upload, no signup.',
+  description = 'Free Markdown editor with local preview and export. Optional AI sends document text to eligible providers; no signup.',
 } = Astro.props
 const B = import.meta.env.BASE_URL
 const SITE = new URL(B, Astro.site).href
@@ -31,6 +31,7 @@ const jsonLd = [
 const nav = [
   { label: 'Studio', href: B },
   { label: 'Source', href: 'https://github.com/chirag127/oriz-md' },
+  { label: 'Third-party notices', href: `${B}THIRD-PARTY-NOTICES.txt` },
 ]
 ---
 <Base title={title} description={description} siteName="Oriz Markdown" siteUrl={SITE} jsonLd={jsonLd} isAppPage>
@@ -44,5 +45,5 @@ const nav = [
   </Fragment>
   <Header slot="header" name="Oriz Markdown" homeHref={B} nav={nav} />
   <slot />
-  <Footer slot="footer" name="Oriz Markdown" blurb="A free split-screen Markdown editor. Everything runs in your browser." sectionTitle="Markdown" links={nav} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="100% client-side." />
+  <Footer slot="footer" name="Oriz Markdown" blurb="A free split-screen Markdown editor. Core editing runs locally; optional AI sends text to providers." sectionTitle="Markdown" links={nav} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="No signup." />
 </Base>

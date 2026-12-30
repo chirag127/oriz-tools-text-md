@@ -1,6 +1,6 @@
 export const SAMPLE_DOC = `# Welcome to the Markdown Studio
 
-A calm, **split-screen** place to write. Everything runs in your browser — nothing is uploaded.
+A calm, **split-screen** place to write. Editing and export run locally; optional AI sends text to providers.
 
 ## Features
 
@@ -24,7 +24,8 @@ console.log(greet('world'))
 
 | Tool | Runs where | Uploads? |
 | --- | --- | --- |
-| Markdown Studio | Your browser | Never |
+| Markdown editor | Your browser | No |
+| Optional AI | External providers | When requested |
 
 ## Task list
 

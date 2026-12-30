@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>oriz-md — About</title>
-  <meta name="description" content="About oriz-md: a free, 100% client-side Markdown studio with live GFM preview, export, and optional AI assist." />
+  <meta name="description" content="About oriz-md: local Markdown preview and export, with optional AI that sends text to providers." />
   <link rel="canonical" href="https://chirag127.github.io/oriz-md/" />
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
@@ -12,7 +12,7 @@
     const applyTheme = () => {
       let choice;
       try { choice = localStorage.getItem('theme'); } catch {}
-      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -49,7 +49,7 @@
     <p class="badge">About this project</p>
     <h1>oriz-md <span>— Markdown Studio</span></h1>
     <p class="lede">
-      A free, 100% client-side editor for GitHub-Flavored Markdown: live editor + preview,
+      A free local editor for GitHub-Flavored Markdown: live editor + preview,
       GFM, export to HTML/PDF. This is the project info page — the live tool is a separate app.
     </p>
 
@@ -89,15 +89,15 @@
         Client-only <code>Astro</code> static site with a <code>React 19</code> island ·
         <code>Tailwind v4</code> · <code>marked</code> + <code>DOMPurify</code> + <code>highlight.js</code> ·
         g4f AI via <code>@chirag127/oriz-ai</code> (keyless, multi-provider) ·
-        PWA-installable · 100% in-browser — no upload, no signup.
+        PWA-installable · local editing; optional AI sends document text to providers.
       </p>
     </section>
 
     <section>
       <p class="note">
-        <strong>Private by design.</strong> Everything runs in your browser. Nothing is uploaded,
-        no account is required, and there is no tracking. The optional AI buttons send only your
-        document text, only when pressed.
+        Editing and export run locally. Optional AI sends document text to eligible providers and
+        can fail over between them. The no-log floor excludes providers with unknown logging but
+        cannot verify their practices; avoid confidential or personal information. No account is required.
       </p>
     </section>
 

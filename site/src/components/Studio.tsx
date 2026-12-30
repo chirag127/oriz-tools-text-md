@@ -150,6 +150,7 @@ export default function Studio() {
           { role: 'system', content: AI_PROMPTS[task].system },
           { role: 'user', content: input },
         ],
+        privacy: 'no-log',
         signal: ac.signal,
       }).text
       setAiOut(text.trim())
@@ -300,8 +301,10 @@ export default function Studio() {
           <aside className="md-ai" data-open={aiOpen} aria-label="AI assistant" aria-hidden={!aiOpen}>
             <p className="md-ai__title">AI assist · optional</p>
             <p className="md-ai__hint">
-              Runs on free g4f providers with failover. If they're all down, your document is
-              untouched.
+              AI sends your document to eligible providers and may retry with another provider.
+              The no-log privacy floor excludes providers with unknown logging, but cannot verify
+              their practices. Avoid confidential or personal information. If AI is unavailable,
+              your document is untouched.
             </p>
             <div className="md-ai__actions">
               {(Object.keys(AI_PROMPTS) as AiTask[]).map((t) => (
